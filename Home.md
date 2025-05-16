@@ -1,41 +1,41 @@
 <html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>HopeConnect - Supporting Orphaned Children in Gaza After War</h1>
-<p>Welcome to the <strong>HopeConnect</strong> project Wiki! This wiki outlines the entire backend architecture, core features, database schema, endpoints, and tools used to support orphaned children in Gaza through a secure and transparent platform for donations, sponsorships, volunteer services, and emergency aid.</p>
+<p>Welcome to the <strong>HopeConnect</strong> project Wiki. This document outlines the backend architecture, core features, database schema, endpoints, and tools used to support orphaned children in Gaza through a secure and transparent platform for donations, sponsorships, volunteer services, and emergency aid.</p>
 <hr>
 <h2>Table of Contents</h2>
-<ul>
+<ol>
 <li>
-<p><a href="https://chatgpt.com/c/6827780c-5f9c-8006-b5ca-6f0f590a4971#1-project-overview">1. Project Overview</a></p>
+<p><a href="https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#1-project-overview">Project Overview</a></p>
 </li>
 <li>
-<p><a href="https://chatgpt.com/c/6827780c-5f9c-8006-b5ca-6f0f590a4971#2-architecture">2. Architecture</a></p>
+<p><a href="https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#2-architecture">Architecture</a></p>
 </li>
 <li>
-<p><a href="https://chatgpt.com/c/6827780c-5f9c-8006-b5ca-6f0f590a4971#3-database-design">3. Database Design</a></p>
+<p><a href="https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#3-database-design">Database Design</a></p>
 </li>
 <li>
-<p><a href="https://chatgpt.com/c/6827780c-5f9c-8006-b5ca-6f0f590a4971#4-authentication--roles">4. Authentication &amp; Roles</a></p>
+<p><a href="https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#4-authentication--roles">Authentication &amp; Roles</a></p>
 </li>
 <li>
-<p><a href="https://chatgpt.com/c/6827780c-5f9c-8006-b5ca-6f0f590a4971#5-core-features">5. Core Features</a></p>
+<p><a href="https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#5-core-features">Core Features</a></p>
 </li>
 <li>
-<p><a href="https://chatgpt.com/c/6827780c-5f9c-8006-b5ca-6f0f590a4971#6-external-api-integrations">6. External API Integrations</a></p>
+<p><a href="https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#6-external-api-integrations">External API Integrations</a></p>
 </li>
 <li>
-<p><a href="https://chatgpt.com/c/6827780c-5f9c-8006-b5ca-6f0f590a4971#7-pdf-reporting-system">7. PDF Reporting System</a></p>
+<p><a href="https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#7-pdf-reporting-system">PDF Reporting System</a></p>
 </li>
 <li>
-<p><a href="https://chatgpt.com/c/6827780c-5f9c-8006-b5ca-6f0f590a4971#8-email-notifications">8. Email Notifications</a></p>
+<p><a href="https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#8-email-notifications">Email Notifications</a></p>
 </li>
 <li>
-<p><a href="https://chatgpt.com/c/6827780c-5f9c-8006-b5ca-6f0f590a4971#9-folder-structure">9. Folder Structure</a></p>
+<p><a href="https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#9-folder-structure">Folder Structure</a></p>
 </li>
 <li>
-<p><a href="https://chatgpt.com/c/6827780c-5f9c-8006-b5ca-6f0f590a4971#10-libraries--tools">10. Libraries &amp; Tools</a></p>
+<p><a href="https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#10-libraries--tools">Libraries &amp; Tools</a></p>
 </li>
-</ul>
+</ol>
 <hr>
 <h2>1. Project Overview</h2>
 <p>HopeConnect is a RESTful API platform designed to assist orphaned children in Gaza. It provides features for:</p>
@@ -71,213 +71,170 @@
 <p><strong>Middleware Layer</strong>: Includes JWT auth, error handling, and logging.</p>
 </li>
 </ul>
-<hr>### Database Design
+<hr>
+<h2>3. Database Design</h2>
+<p>The database is highly normalized and consists of 24 interconnected tables, each serving a specific purpose.</p>
+<h3>Table Overview</h3>
 
-The database is highly normalized and consists of **24 interconnected tables**, each serving a specific purpose in the system.
+Table Name | Description
+-- | --
+users | Stores user data including name, email, password, and role.
+orphans | Information about orphaned children: name, age, health, education.
+sponsors | Donors who provide sponsorships for orphans.
+sponsorships | Links sponsors to orphans with amount, type, and start date.
+sponsorship_types | Types of sponsorships (e.g., monthly, medical, educational).
+donations | Records monetary or material donations made by users.
+donation_categories | Categories of donations (e.g., general fund, education, medical).
+transactions | Stores payment metadata from Stripe.
+emergency_campaigns | Data on urgent relief campaigns.
+campaign_donations | Associates donations with emergency campaigns.
+emergency_donations | Emergency-specific donations tied to campaigns.
+orphans_activities | Activities involving orphans.
+orphan_reports | Reports for orphans, sent to sponsors as PDFs.
+reports | Admin or system-generated reports.
+admin_logs | Logs of actions performed by admins.
+volunteers | Registered volunteers with skills and availability.
+volunteer_types | Defines types of volunteer roles.
+volunteer_requests | Requests made by orphanages for specific volunteers.
+volunteer_activities | Tracks volunteer assignments to events or orphanage tasks.
+activity_schedule | Timetable entries for scheduled activities.
+activities | Catalog of activities including descriptions.
+rooms | Chat rooms for volunteers and orphanages.
+messages | Messages exchanged in rooms.
+partners | NGOs and charities partnered with the platform.
+admins | Admin accounts with full access.
+orphanages | Registered orphanage institutions.
+orphanage_reviews | Reviews submitted by donors about orphanages.
 
-###  Table Overview
 
-| Table Name             | Description                                                                                      |
-|------------------------|--------------------------------------------------------------------------------------------------|
-| `users`                | Stores user data including name, email, password, and role (`admin`, `donor`, etc.).             |
-| `orphans`              | Information about orphaned children: name, age, health, education.                              |
-| `sponsors`             | Donors who provide sponsorships for orphans.                                                     |
-| `sponsorships`         | Links sponsors to orphans with amount, type, and start date.                                     |
-| `sponsorship_types`    | Types of sponsorships (e.g., monthly, medical, educational).                                     |
-| `donations`            | Records monetary or material donations made by users.                                            |
-| `donation_categories`  | Categories of donations (e.g., general fund, education, medical).                                |
-| `transactions`         | Stores payment metadata from Stripe (transaction IDs, timestamps, etc.).                         |
-| `emergency_campaigns`  | Data on urgent relief campaigns (title, description, target amount).                             |
-| `campaign_donations`   | Associates donations with specific emergency campaigns.                                          |
-| `emergency_donations`  | Emergency-specific donations tied to campaigns or direct needs.                                 |
-| `orphans_activities`   | Lists activities involving orphans (e.g., workshops, visits).                                    |
-| `orphan_reports`       | Updates and health/education reports for orphans, sent to sponsors as PDFs.                      |
-| `reports`              | System-level or admin-generated reports (e.g., monthly summaries).                              |
-| `admin_logs`           | Logs of system operations by admins for transparency and auditing.                               |
-| `volunteers`           | Registered volunteers with skills and availability.                                              |
-| `volunteer_types`      | Defines types of volunteer roles (e.g., doctor, driver, social worker).                          |
-| `volunteer_requests`   | Requests made by orphanages for specific volunteer help.                                         |
-| `volunteer_activities` | Tracks volunteer assignments to specific events or orphanage tasks.                              |
-| `activity_schedule`    | Timetable entries for scheduled activities.                                                      |
-| `activities`           | Activity catalog including types and descriptions (e.g., tutoring, food delivery).               |
-| `rooms`                | Chat rooms created between volunteers and orphanages.                                            |
-| `messages`             | Messages exchanged inside chat rooms.                                                            |
-| `partners`             | NGO and charity organizations partnered with the platform.                                       |
-| `admins`               | System administrators with full control access.                                                  |
-| `orphanages`           | Registered orphanage institutions on the platform.                                               |
-| `orphanage_reviews`    | Reviews and ratings submitted by donors for orphanage transparency.                              |
-
----
-
-**Design Highlights**:
-- All tables use **InnoDB** with foreign keys to maintain **referential integrity**.
-- Most IDs are **auto-incremented primary keys**.
-- All relational mappings follow **1-to-1, 1-to-many, and many-to-many** standards where applicable.
-<h2>4. Authentication &amp; Roles</h2>
+<h3>Design Highlights:</h3>
 <ul>
 <li>
-<p><strong>JWT</strong> used for authentication.</p>
+<p>All tables use InnoDB with foreign keys.</p>
 </li>
 <li>
-<p><strong>bcryptjs</strong> for password hashing.</p>
+<p>IDs are auto-incremented primary keys.</p>
 </li>
 <li>
-<p>Role-based access: <code inline="">admin</code>, <code inline="">donor</code>, <code inline="">orphanage</code>,<code inline="">orphan</code>, <code inline="">volunteer</code>,<code inline="">sponser</code>.</p>
+<p>Supports 1-to-1, 1-to-many, and many-to-many relationships.</p>
 </li>
 </ul>
 <hr>
-## 5. Core Features
-
-
-###  1. Orphan Profiles & Sponsorships
-
-**Feature Description:**  
-The system allows donors to browse detailed profiles of orphaned children and sponsor them either on a monthly basis or as a one-time donation.
-
-**What We Implemented:**
-- Each orphan has a complete profile including name, age, health status, educational level, and living conditions.
-- A sponsorship can be created and linked to a specific orphan, including the sponsorship type (educational, medical, etc.), amount, and start date.
-- The relationship between donors and orphans is managed through the `sponsorships` table.
-- This system helps ensure that every orphan receives consistent support and that donors can follow the child’s development.
-
----
-
-###  2. Donation Management
-
-**Feature Description:**  
-Users can donate financial or material support to orphans, orphanages, or specific needs. The donation system is designed to be flexible, transparent, and secure.
-
-**Donation Types Supported:**
-- **Orphan Donations**: Directed to a specific child outside of the sponsorship system.
-- **Room Donations**: Support to improve the living or study environment of orphans (e.g., furniture, supplies).
-- **Orphanage Donations**: General donations to support the operations and needs of an entire orphanage.
-
-**What We Implemented:**
-- Donations can be categorized (e.g., education, food, medical, psychological support).
-- All payments are securely handled via **Stripe integration**. Upon donation:
-  - A Stripe payment session is created.
-  - Payment metadata is stored in the `transactions` table.
-  - Donation entries are linked to users and their selected target (orphan/room/orphanage).
-- Confirmation emails are sent after successful donations.
-- The system validates all transactions before logging them, ensuring reliability and integrity.
-
----
-
-###  3. Volunteer Matching System
-
-**Feature Description:**  
-Volunteers can join the platform and offer their services to orphanages based on their skillset and availability. The system helps match volunteers to the right tasks.
-
-**What We Implemented:**
-- Volunteers register and specify their **type of volunteering**, such as:
-  - Education (tutors, trainers)
-  - Healthcare (doctors, nurses)
-  - Mental health support (counselors, therapists)
-  - Logistics and delivery
-  - Events and entertainment
-- Orphanages post **volunteering requests** based on current needs.
-- Volunteers can **view relevant announcements** filtered by their type and availability.
-- Volunteers **submit participation requests** to specific orphanage activities.
-- Orphanages review and **approve or reject** each request.
-- Approved volunteers are assigned and scheduled, and their status is tracked (Pending, Approved, Completed).
-
-This feature enhances organization-wide collaboration, boosts engagement, and ensures each activity is supported by the right people.
-
----
-
-###  4. Emergency Support System
-
-**Feature Description:**  
-In crisis situations such as war or natural disasters, orphanages can launch emergency relief campaigns to quickly gather funds and resources.
-
-**What We Implemented:**
-- Orphanages or admins can create emergency campaigns with:
-  - Title
-  - Description
-  - Financial goal
-  - Target category (food, shelter, medicine)
-- The campaign is listed publicly for users to support.
-- Emergency donations are stored separately and linked to the campaign.
-- All donors are **automatically notified via email** when a new emergency campaign is launched.
-- These campaigns encourage fast and focused community response in urgent situations.
-
----
-
-###  5. Transparency & Reporting
-
-**Feature Description:**  
-To maintain trust and transparency, the platform generates reports about orphans and donation impact. These are shared with sponsors and donors regularly.
-
-**What We Implemented:**
-- Orphanages can submit detailed reports about a child’s progress, health updates, or special needs.
-- Reports are converted to **PDF documents using `pdfkit`**, securely stored on the server.
-- The system sends the report **automatically via email** to the corresponding sponsor once it's submitted.
-- Admins can view and audit historical reports, ensuring full traceability.
-
-This system enhances visibility and gives donors a sense of involvement and impact.
-
----
-
-###  6. Logistics & Resource Distribution
-
-**Feature Description:**  
-The platform manages the movement and delivery of physical goods (food, clothes, medicine) donated to orphanages.
-
-**What We Implemented:**
-- A `resources` table tracks incoming goods and stock levels.
-- A `distribution` table logs delivery of resources, including:
-  - Recipient (orphan, room, orphanage)
-  - Responsible volunteer or staff
-  - Date and quantity
-- Volunteers assigned to distribution activities are linked to specific deliveries.
-- This ensures every donation reaches its intended destination and is logged accurately.
-
-**Optional Integration:**
-- Mapping systems like **Google Maps API** can be integrated to visualize delivery routes and optimize logistics.
+<h2>4. Authentication &amp; Roles</h2>
+<ul>
+<li>
+<p><strong>JWT</strong> is used for secure authentication.</p>
+</li>
+<li>
+<p><strong>bcryptjs</strong> is used to hash passwords.</p>
+</li>
+<li>
+<p>Role-based access system includes: <code inline="">admin</code>, <code inline="">donor</code>, <code inline="">orphanage</code>, <code inline="">volunteer</code>, <code inline="">partner</code>.</p>
+</li>
+</ul>
+<hr>
+<h2>5. Core Features</h2>
+<h3>Orphan Profiles &amp; Sponsorships</h3>
+<p>Donors can browse orphan profiles and sponsor a child monthly or one-time. Each profile includes health, education, and personal data. Sponsorships are tracked and linked directly to each child and donor.</p>
+<h3>Donation Management</h3>
+<p>Users can donate to:</p>
+<ul>
+<li>
+<p>Individual orphans</p>
+</li>
+<li>
+<p>Specific rooms (e.g., education, living space)</p>
+</li>
+<li>
+<p>Entire orphanages</p>
+</li>
+</ul>
+<p>Donations are categorized (education, food, medical) and processed via Stripe. All transaction data is recorded and verified.</p>
+<h3>Volunteer Matching System</h3>
+<p>Volunteers register their skills and availability. They can:</p>
+<ul>
+<li>
+<p>View requests from orphanages matching their type</p>
+</li>
+<li>
+<p>Submit participation requests</p>
+</li>
+<li>
+<p>Receive approval or rejection from orphanages</p>
+</li>
+<li>
+<p>Participate in scheduled activities</p>
+</li>
+</ul>
+<h3>Emergency Support System</h3>
+<p>Admins can create campaigns for urgent cases. Donors are notified by email and can contribute quickly. Emergency donations are stored and tracked independently.</p>
+<h3>Transparency &amp; Reporting</h3>
+<p>Orphanages submit periodic reports about children. Reports are:</p>
+<ul>
+<li>
+<p>Converted to PDFs using pdfkit</p>
+</li>
+<li>
+<p>Stored securely</p>
+</li>
+<li>
+<p>Emailed to sponsors automatically</p>
+</li>
+</ul>
+<h3>Logistics &amp; Resource Distribution</h3>
+<p>Manages distribution of physical goods (food, clothing, medicine). Each delivery is:</p>
+<ul>
+<li>
+<p>Tracked with recipient and date</p>
+</li>
+<li>
+<p>Assigned to a volunteer</p>
+</li>
+<li>
+<p>Logged in the system</p>
+</li>
+</ul>
+<hr>
 <h2>6. External API Integrations</h2>
 <ul>
 <li>
-<p><strong>Stripe</strong>: Payment gateway for donations.</p>
+<p><strong>Stripe</strong> for secure payment processing</p>
 </li>
 <li>
-<p><strong>Nodemailer</strong>: Email notifications (for donations, reports, emergency alerts).</p>
+<p><strong>Nodemailer</strong> for sending email alerts and reports</p>
 </li>
 <li>
-<p>(Optional) <strong>Google Maps API</strong>: For logistical mapping.</p>
+<p><strong>Google Maps API</strong> (optional) for delivery routing</p>
 </li>
 </ul>
 <hr>
 <h2>7. PDF Reporting System</h2>
 <ul>
 <li>
-<p>Automatically generates PDF updates about orphan conditions, donation summaries, and impact reports.</p>
+<p>Reports generated with <code inline="">pdfkit</code></p>
 </li>
 <li>
-<p>Built using <code inline="">pdfkit</code>, stored securely in the server, downloadable via protected endpoints.</p>
+<p>Stored in a protected folder</p>
+</li>
+<li>
+<p>Delivered via email to sponsors</p>
 </li>
 </ul>
 <hr>
 <h2>8. Email Notifications</h2>
+<p>Notifications are sent for:</p>
 <ul>
 <li>
-<p>Sent on:</p>
-<ul>
-<li>
-<p>New donation received</p>
+<p>New donations</p>
 </li>
 <li>
-<p>Sponsorship confirmation</p>
+<p>Sponsorship confirmations</p>
 </li>
 <li>
-<p>Emergency campaigns</p>
+<p>Emergency campaign launches</p>
 </li>
 <li>
-<p>Report delivery</p>
-</li>
-</ul>
-</li>
-<li>
-<p>Built with <code inline="">Nodemailer</code>, uses dynamic templates.</p>
+<p>Report deliveries</p>
 </li>
 </ul>
 <hr>
@@ -296,49 +253,260 @@ The platform manages the movement and delivery of physical goods (food, clothes,
 </code></pre>
 <hr>
 <h2>10. Libraries &amp; Tools</h2>
-<h3> Libraries</h3>
+<h3>Libraries</h3>
 <ul>
 <li>
-<p><code inline="">express</code></p>
+<p>express</p>
 </li>
 <li>
-<p><code inline="">sequelize</code></p>
+<p>sequelize</p>
 </li>
 <li>
-<p><code inline="">bcryptjs</code></p>
+<p>bcryptjs</p>
 </li>
 <li>
-<p><code inline="">jsonwebtoken</code></p>
+<p>jsonwebtoken</p>
 </li>
 <li>
-<p><code inline="">dotenv</code></p>
+<p>dotenv</p>
 </li>
 <li>
-<p><code inline="">pdfkit</code></p>
+<p>pdfkit</p>
 </li>
 <li>
-<p><code inline="">nodemailer</code></p>
+<p>nodemailer</p>
 </li>
 <li>
-<p><code inline="">stripe</code></p>
+<p>stripe</p>
 </li>
 </ul>
 <h3>Tools</h3>
 <ul>
 <li>
-<p><strong>Postman</strong> – API testing &amp; documentation</p>
+<p>Postman – API testing &amp; documentation</p>
 </li>
 <li>
-<p><strong>GitHub</strong> – Version control &amp; collaboration</p>
+<p>GitHub – Version control</p>
 </li>
 <li>
-<p><strong>MySQL Workbench</strong> – Database management</p>
+<p>MySQL Workbench – Database management</p>
 </li>
 <li>
-<p><strong>VS Code</strong> – Development IDE</p>
+<p>VS Code – Development IDE</p>
 </li>
 </ul>
 <hr>
-<blockquote>
-<p>© 2025 HopeConnect Project – All Rights Reserved</p>
-</blockquote></body></html><!--EndFragment-->
+<p>© 2025 HopeConnect Project – All Rights Reserved</p></body></html><!--EndFragment-->
+</body>
+</html># HopeConnect - Supporting Orphaned Children in Gaza After War
+
+Welcome to the **HopeConnect** project Wiki. This document outlines the backend architecture, core features, database schema, endpoints, and tools used to support orphaned children in Gaza through a secure and transparent platform for donations, sponsorships, volunteer services, and emergency aid.
+
+---
+
+## Table of Contents
+
+1. [[Project Overview](https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#1-project-overview)](#1-project-overview)
+2. [[Architecture](https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#2-architecture)](#2-architecture)
+3. [[Database Design](https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#3-database-design)](#3-database-design)
+4. [[Authentication & Roles](https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#4-authentication--roles)](#4-authentication--roles)
+5. [[Core Features](https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#5-core-features)](#5-core-features)
+6. [[External API Integrations](https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#6-external-api-integrations)](#6-external-api-integrations)
+7. [[PDF Reporting System](https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#7-pdf-reporting-system)](#7-pdf-reporting-system)
+8. [[Email Notifications](https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#8-email-notifications)](#8-email-notifications)
+9. [[Folder Structure](https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#9-folder-structure)](#9-folder-structure)
+10. [[Libraries & Tools](https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#10-libraries--tools)](#10-libraries--tools)
+
+---
+
+## 1. Project Overview
+
+HopeConnect is a RESTful API platform designed to assist orphaned children in Gaza. It provides features for:
+
+* Orphan sponsorships and real-time updates.
+* Donation tracking and emergency campaigns.
+* Volunteer coordination and NGO partnerships.
+* Transparency dashboards and PDF reporting.
+
+---
+
+## 2. Architecture
+
+The project uses **Node.js** with **Express.js** in a modular **MVC (Model-View-Controller)** architecture, supported by **MySQL** and **Sequelize ORM**.
+
+### Key Layers:
+
+* **Routing Layer**: Express routes grouped by feature.
+* **Controller Layer**: Handles business logic, validation, and database interaction.
+* **Model Layer**: Sequelize models map to MySQL tables.
+* **Middleware Layer**: Includes JWT auth, error handling, and logging.
+
+---
+
+## 3. Database Design
+
+The database is highly normalized and consists of 24 interconnected tables, each serving a specific purpose.
+
+### Table Overview
+
+| Table Name             | Description                                                        |
+| ---------------------- | ------------------------------------------------------------------ |
+| `users`                | Stores user data including name, email, password, and role.        |
+| `orphans`              | Information about orphaned children: name, age, health, education. |
+| `sponsors`             | Donors who provide sponsorships for orphans.                       |
+| `sponsorships`         | Links sponsors to orphans with amount, type, and start date.       |
+| `sponsorship_types`    | Types of sponsorships (e.g., monthly, medical, educational).       |
+| `donations`            | Records monetary or material donations made by users.              |
+| `donation_categories`  | Categories of donations (e.g., general fund, education, medical).  |
+| `transactions`         | Stores payment metadata from Stripe.                               |
+| `emergency_campaigns`  | Data on urgent relief campaigns.                                   |
+| `campaign_donations`   | Associates donations with emergency campaigns.                     |
+| `emergency_donations`  | Emergency-specific donations tied to campaigns.                    |
+| `orphans_activities`   | Activities involving orphans.                                      |
+| `orphan_reports`       | Reports for orphans, sent to sponsors as PDFs.                     |
+| `reports`              | Admin or system-generated reports.                                 |
+| `admin_logs`           | Logs of actions performed by admins.                               |
+| `volunteers`           | Registered volunteers with skills and availability.                |
+| `volunteer_types`      | Defines types of volunteer roles.                                  |
+| `volunteer_requests`   | Requests made by orphanages for specific volunteers.               |
+| `volunteer_activities` | Tracks volunteer assignments to events or orphanage tasks.         |
+| `activity_schedule`    | Timetable entries for scheduled activities.                        |
+| `activities`           | Catalog of activities including descriptions.                      |
+| `rooms`                | Chat rooms for volunteers and orphanages.                          |
+| `messages`             | Messages exchanged in rooms.                                       |
+| `partners`             | NGOs and charities partnered with the platform.                    |
+| `admins`               | Admin accounts with full access.                                   |
+| `orphanages`           | Registered orphanage institutions.                                 |
+| `orphanage_reviews`    | Reviews submitted by donors about orphanages.                      |
+
+### Design Highlights:
+
+* All tables use InnoDB with foreign keys.
+* IDs are auto-incremented primary keys.
+* Supports 1-to-1, 1-to-many, and many-to-many relationships.
+
+---
+
+## 4. Authentication & Roles
+
+* **JWT** is used for secure authentication.
+* **bcryptjs** is used to hash passwords.
+* Role-based access system includes: `admin`, `donor`, `orphanage`, `volunteer`, `partner`.
+
+---
+
+## 5. Core Features
+
+### Orphan Profiles & Sponsorships
+
+Donors can browse orphan profiles and sponsor a child monthly or one-time. Each profile includes health, education, and personal data. Sponsorships are tracked and linked directly to each child and donor.
+
+### Donation Management
+
+Users can donate to:
+
+* Individual orphans
+* Specific rooms (e.g., education, living space)
+* Entire orphanages
+
+Donations are categorized (education, food, medical) and processed via Stripe. All transaction data is recorded and verified.
+
+### Volunteer Matching System
+
+Volunteers register their skills and availability. They can:
+
+* View requests from orphanages matching their type
+* Submit participation requests
+* Receive approval or rejection from orphanages
+* Participate in scheduled activities
+
+### Emergency Support System
+
+Admins can create campaigns for urgent cases. Donors are notified by email and can contribute quickly. Emergency donations are stored and tracked independently.
+
+### Transparency & Reporting
+
+Orphanages submit periodic reports about children. Reports are:
+
+* Converted to PDFs using pdfkit
+* Stored securely
+* Emailed to sponsors automatically
+
+### Logistics & Resource Distribution
+
+Manages distribution of physical goods (food, clothing, medicine). Each delivery is:
+
+* Tracked with recipient and date
+* Assigned to a volunteer
+* Logged in the system
+
+---
+
+## 6. External API Integrations
+
+* **Stripe** for secure payment processing
+* **Nodemailer** for sending email alerts and reports
+* **Google Maps API** (optional) for delivery routing
+
+---
+
+## 7. PDF Reporting System
+
+* Reports generated with `pdfkit`
+* Stored in a protected folder
+* Delivered via email to sponsors
+
+---
+
+## 8. Email Notifications
+
+Notifications are sent for:
+
+* New donations
+* Sponsorship confirmations
+* Emergency campaign launches
+* Report deliveries
+
+---
+
+## 9. Folder Structure
+
+```
+HopeConnect/
+├── controllers/
+├── routes/
+├── models/
+├── middlewares/
+├── utils/               # PDF, email, stripe
+├── config/              # DB and auth configs
+├── public/reports/     # Generated PDFs
+├── .env
+├── app.js
+└── README.md
+```
+
+---
+
+## 10. Libraries & Tools
+
+### Libraries
+
+* express
+* sequelize
+* bcryptjs
+* jsonwebtoken
+* dotenv
+* pdfkit
+* nodemailer
+* stripe
+
+### Tools
+
+* Postman – API testing & documentation
+* GitHub – Version control
+* MySQL Workbench – Database management
+* VS Code – Development IDE
+
+---
+
+© 2025 HopeConnect Project – All Rights Reserved
