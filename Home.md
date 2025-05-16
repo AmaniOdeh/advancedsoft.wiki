@@ -71,8 +71,7 @@
 <p><strong>Middleware Layer</strong>: Includes JWT auth, error handling, and logging.</p>
 </li>
 </ul>
-<hr>
-### Database Design
+<hr>### Database Design
 
 The database is highly normalized and consists of **24 interconnected tables**, each serving a specific purpose in the system.
 
@@ -127,7 +126,7 @@ The database is highly normalized and consists of **24 interconnected tables**, 
 </li>
 </ul>
 <hr>
-<### 5. Core Features (Detailed Breakdown)
+<## 5. Core Features (Detailed Breakdown)
 
 ###  1. Orphan Profiles & Sponsorships
 
