@@ -127,77 +127,113 @@ The database is highly normalized and consists of **24 interconnected tables**, 
 </li>
 </ul>
 <hr>
-<h2>5. Core Features</h2>
-<h3>1. Orphan Profiles &amp; Sponsorships</h3>
-<ul>
-<li>
-<p>Sponsors can browse orphan profiles and donate monthly or one-time.</p>
-</li>
-<li>
-<p>Each orphan profile has education, health, and progress data.</p>
-</li>
-</ul>
-<h3>2. Donation Management</h3>
-<ul>
-<li>
-<p>Users donate money, goods, or services.</p>
-</li>
-<li>
-<p>Categories include: General Fund, Education Support, Medical Aid.</p>
-</li>
-<li>
-<p>Integrated with <strong>Stripe API</strong> for seamless transactions.</p>
-</li>
-<li>
-<p>Track usage and history of each donation.</p>
-</li>
-</ul>
-<h3>3. Volunteer Matching System</h3>
-<ul>
-<li>
-<p>Volunteers register their skills and availability.</p>
-</li>
-<li>
-<p>Orphanages request help.</p>
-</li>
-<li>
-<p>Matching is based on type, location, and schedule.</p>
-</li>
-</ul>
-<h3>4. Emergency Support</h3>
-<ul>
-<li>
-<p>Urgent relief campaigns for food, medical needs, and shelters.</p>
-</li>
-<li>
-<p>Linked to donation system.</p>
-</li>
-<li>
-<p>Sent as alerts via email.</p>
-</li>
-</ul>
-<h3>5. Transparency &amp; Reporting</h3>
-<ul>
-<li>
-<p>Orphan reports generated as PDFs and sent to sponsors.</p>
-</li>
-<li>
-<p>Admin logs and data audit trails.</p>
-</li>
-<li>
-<p>Donor dashboards.</p>
-</li>
-</ul>
-<h3>6. Logistics &amp; Distribution</h3>
-<ul>
-<li>
-<p>Track delivery of goods.</p>
-</li>
-<li>
-<p>Assign orphanage and volunteer delivery.</p>
-</li>
-</ul>
-<hr>
+<## 5. Core Features (Detailed Breakdown)
+
+### 🧒 1. Orphan Profiles & Sponsorships
+
+**Feature Description:**  
+The system allows donors to browse detailed profiles of orphaned children and sponsor them either on a monthly basis or as a one-time donation.
+
+**What We Implemented:**
+- Each orphan has a complete profile including name, age, health status, educational level, and living conditions.
+- A sponsorship can be created and linked to a specific orphan, including the sponsorship type (educational, medical, etc.), amount, and start date.
+- The relationship between donors and orphans is managed through the `sponsorships` table.
+- This system helps ensure that every orphan receives consistent support and that donors can follow the child’s development.
+
+---
+
+### 💸 2. Donation Management
+
+**Feature Description:**  
+Users can donate financial or material support to orphans, orphanages, or specific needs. The donation system is designed to be flexible, transparent, and secure.
+
+**Donation Types Supported:**
+- **Orphan Donations**: Directed to a specific child outside of the sponsorship system.
+- **Room Donations**: Support to improve the living or study environment of orphans (e.g., furniture, supplies).
+- **Orphanage Donations**: General donations to support the operations and needs of an entire orphanage.
+
+**What We Implemented:**
+- Donations can be categorized (e.g., education, food, medical, psychological support).
+- All payments are securely handled via **Stripe integration**. Upon donation:
+  - A Stripe payment session is created.
+  - Payment metadata is stored in the `transactions` table.
+  - Donation entries are linked to users and their selected target (orphan/room/orphanage).
+- Confirmation emails are sent after successful donations.
+- The system validates all transactions before logging them, ensuring reliability and integrity.
+
+---
+
+### 🤝 3. Volunteer Matching System
+
+**Feature Description:**  
+Volunteers can join the platform and offer their services to orphanages based on their skillset and availability. The system helps match volunteers to the right tasks.
+
+**What We Implemented:**
+- Volunteers register and specify their **type of volunteering**, such as:
+  - Education (tutors, trainers)
+  - Healthcare (doctors, nurses)
+  - Mental health support (counselors, therapists)
+  - Logistics and delivery
+  - Events and entertainment
+- Orphanages post **volunteering requests** based on current needs.
+- Volunteers can **view relevant announcements** filtered by their type and availability.
+- Volunteers **submit participation requests** to specific orphanage activities.
+- Orphanages review and **approve or reject** each request.
+- Approved volunteers are assigned and scheduled, and their status is tracked (Pending, Approved, Completed).
+
+This feature enhances organization-wide collaboration, boosts engagement, and ensures each activity is supported by the right people.
+
+---
+
+### 🚨 4. Emergency Support System
+
+**Feature Description:**  
+In crisis situations such as war or natural disasters, orphanages can launch emergency relief campaigns to quickly gather funds and resources.
+
+**What We Implemented:**
+- Orphanages or admins can create emergency campaigns with:
+  - Title
+  - Description
+  - Financial goal
+  - Target category (food, shelter, medicine)
+- The campaign is listed publicly for users to support.
+- Emergency donations are stored separately and linked to the campaign.
+- All donors are **automatically notified via email** when a new emergency campaign is launched.
+- These campaigns encourage fast and focused community response in urgent situations.
+
+---
+
+### 📑 5. Transparency & Reporting
+
+**Feature Description:**  
+To maintain trust and transparency, the platform generates reports about orphans and donation impact. These are shared with sponsors and donors regularly.
+
+**What We Implemented:**
+- Orphanages can submit detailed reports about a child’s progress, health updates, or special needs.
+- Reports are converted to **PDF documents using `pdfkit`**, securely stored on the server.
+- The system sends the report **automatically via email** to the corresponding sponsor once it's submitted.
+- Admins can view and audit historical reports, ensuring full traceability.
+
+This system enhances visibility and gives donors a sense of involvement and impact.
+
+---
+
+### 📦 6. Logistics & Resource Distribution
+
+**Feature Description:**  
+The platform manages the movement and delivery of physical goods (food, clothes, medicine) donated to orphanages.
+
+**What We Implemented:**
+- A `resources` table tracks incoming goods and stock levels.
+- A `distribution` table logs delivery of resources, including:
+  - Recipient (orphan, room, orphanage)
+  - Responsible volunteer or staff
+  - Date and quantity
+- Volunteers assigned to distribution activities are linked to specific deliveries.
+- This ensures every donation reaches its intended destination and is logged accurately.
+
+**Optional Integration:**
+- Mapping systems like **Google Maps API** can be integrated to visualize delivery routes and optimize logistics.
 <h2>6. External API Integrations</h2>
 <ul>
 <li>
