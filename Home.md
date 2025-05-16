@@ -95,7 +95,7 @@ sponsors | Details about the donors sponsoring orphans.
 <p><strong>bcryptjs</strong> for password hashing.</p>
 </li>
 <li>
-<p>Role-based access: <code inline="">admin</code>, <code inline="">donor</code>, <code inline="">orphanage</code>, <code inline="">volunteer</code>, <code inline="">partner</code>.</p>
+<p>Role-based access: <code inline="">admin</code>, <code inline="">donor</code>, <code inline="">orphanage</code>,<code inline="">orphan</code>, <code inline="">volunteer</code>,<code inline="">sponser</code>.</p>
 </li>
 </ul>
 <hr>
