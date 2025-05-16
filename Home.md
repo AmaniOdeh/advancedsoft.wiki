@@ -126,7 +126,7 @@ The database is highly normalized and consists of **24 interconnected tables**, 
 </li>
 </ul>
 <hr>
-<## 5. Core Features (Detailed Breakdown)
+## 5. Core Features (Detailed Breakdown)
 
 ###  1. Orphan Profiles & Sponsorships
 
