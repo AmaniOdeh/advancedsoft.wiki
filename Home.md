@@ -72,20 +72,48 @@
 </li>
 </ul>
 <hr>
-<h2>3. Database Design</h2>
-<p>The database is highly normalized and consists of 24 interconnected tables. Below is a summary of the main tables and their purposes:</p>
-<h3>📋 Core Tables</h3>
+## Database Design
 
-Table | Description
--- | --
-users | Stores user data including name, email, password, and role (admin, donor, volunteer, partner, orphanage).
-orphans | Information on orphaned children (name, age, education, health status).
-sponsorships | Links orphans to sponsors with amount, type, and start date.
-sponsors | Details about the donors sponsoring orphans.
+The database is highly normalized and consists of **24 interconnected tables**, each serving a specific purpose in the system.
 
+### 🗂️ Table Overview
 
-<p>All tables are relational, normalized, and use foreign keys to ensure data integrity.</p>
-<hr>
+| Table Name             | Description                                                                                      |
+|------------------------|--------------------------------------------------------------------------------------------------|
+| `users`                | Stores user data including name, email, password, and role (`admin`, `donor`, etc.).             |
+| `orphans`              | Information about orphaned children: name, age, health, education.                              |
+| `sponsors`             | Donors who provide sponsorships for orphans.                                                     |
+| `sponsorships`         | Links sponsors to orphans with amount, type, and start date.                                     |
+| `sponsorship_types`    | Types of sponsorships (e.g., monthly, medical, educational).                                     |
+| `donations`            | Records monetary or material donations made by users.                                            |
+| `donation_categories`  | Categories of donations (e.g., general fund, education, medical).                                |
+| `transactions`         | Stores payment metadata from Stripe (transaction IDs, timestamps, etc.).                         |
+| `emergency_campaigns`  | Data on urgent relief campaigns (title, description, target amount).                             |
+| `campaign_donations`   | Associates donations with specific emergency campaigns.                                          |
+| `emergency_donations`  | Emergency-specific donations tied to campaigns or direct needs.                                 |
+| `orphans_activities`   | Lists activities involving orphans (e.g., workshops, visits).                                    |
+| `orphan_reports`       | Updates and health/education reports for orphans, sent to sponsors as PDFs.                      |
+| `reports`              | System-level or admin-generated reports (e.g., monthly summaries).                              |
+| `admin_logs`           | Logs of system operations by admins for transparency and auditing.                               |
+| `volunteers`           | Registered volunteers with skills and availability.                                              |
+| `volunteer_types`      | Defines types of volunteer roles (e.g., doctor, driver, social worker).                          |
+| `volunteer_requests`   | Requests made by orphanages for specific volunteer help.                                         |
+| `volunteer_activities` | Tracks volunteer assignments to specific events or orphanage tasks.                              |
+| `activity_schedule`    | Timetable entries for scheduled activities.                                                      |
+| `activities`           | Activity catalog including types and descriptions (e.g., tutoring, food delivery).               |
+| `rooms`                | Chat rooms created between volunteers and orphanages.                                            |
+| `messages`             | Messages exchanged inside chat rooms.                                                            |
+| `partners`             | NGO and charity organizations partnered with the platform.                                       |
+| `admins`               | System administrators with full control access.                                                  |
+| `orphanages`           | Registered orphanage institutions on the platform.                                               |
+| `orphanage_reviews`    | Reviews and ratings submitted by donors for orphanage transparency.                              |
+
+---
+
+**Design Highlights**:
+- All tables use **InnoDB** with foreign keys to maintain **referential integrity**.
+- Most IDs are **auto-incremented primary keys**.
+- All relational mappings follow **1-to-1, 1-to-many, and many-to-many** standards where applicable.
 <h2>4. Authentication &amp; Roles</h2>
 <ul>
 <li>
