@@ -3,7 +3,7 @@
 <!--StartFragment--><html><head></head><body><h1>HopeConnect - Supporting Orphaned Children in Gaza After War</h1>
 <p>Welcome to the <strong>HopeConnect</strong> project Wiki! This wiki outlines the entire backend architecture, core features, database schema, endpoints, and tools used to support orphaned children in Gaza through a secure and transparent platform for donations, sponsorships, volunteer services, and emergency aid.</p>
 <hr>
-<h2>📑 Table of Contents</h2>
+<h2>Table of Contents</h2>
 <ul>
 <li>
 <p><a href="https://chatgpt.com/c/6827780c-5f9c-8006-b5ca-6f0f590a4971#1-project-overview">1. Project Overview</a></p>
@@ -72,11 +72,11 @@
 </li>
 </ul>
 <hr>
-## Database Design
+### Database Design
 
 The database is highly normalized and consists of **24 interconnected tables**, each serving a specific purpose in the system.
 
-### 🗂️ Table Overview
+###  Table Overview
 
 | Table Name             | Description                                                                                      |
 |------------------------|--------------------------------------------------------------------------------------------------|
@@ -127,9 +127,9 @@ The database is highly normalized and consists of **24 interconnected tables**, 
 </li>
 </ul>
 <hr>
-<## 5. Core Features (Detailed Breakdown)
+<### 5. Core Features (Detailed Breakdown)
 
-### 🧒 1. Orphan Profiles & Sponsorships
+###  1. Orphan Profiles & Sponsorships
 
 **Feature Description:**  
 The system allows donors to browse detailed profiles of orphaned children and sponsor them either on a monthly basis or as a one-time donation.
@@ -142,7 +142,7 @@ The system allows donors to browse detailed profiles of orphaned children and sp
 
 ---
 
-### 💸 2. Donation Management
+###  2. Donation Management
 
 **Feature Description:**  
 Users can donate financial or material support to orphans, orphanages, or specific needs. The donation system is designed to be flexible, transparent, and secure.
@@ -163,7 +163,7 @@ Users can donate financial or material support to orphans, orphanages, or specif
 
 ---
 
-### 🤝 3. Volunteer Matching System
+###  3. Volunteer Matching System
 
 **Feature Description:**  
 Volunteers can join the platform and offer their services to orphanages based on their skillset and availability. The system helps match volunteers to the right tasks.
@@ -185,7 +185,7 @@ This feature enhances organization-wide collaboration, boosts engagement, and en
 
 ---
 
-### 🚨 4. Emergency Support System
+###  4. Emergency Support System
 
 **Feature Description:**  
 In crisis situations such as war or natural disasters, orphanages can launch emergency relief campaigns to quickly gather funds and resources.
@@ -203,7 +203,7 @@ In crisis situations such as war or natural disasters, orphanages can launch eme
 
 ---
 
-### 📑 5. Transparency & Reporting
+###  5. Transparency & Reporting
 
 **Feature Description:**  
 To maintain trust and transparency, the platform generates reports about orphans and donation impact. These are shared with sponsors and donors regularly.
@@ -218,7 +218,7 @@ This system enhances visibility and gives donors a sense of involvement and impa
 
 ---
 
-### 📦 6. Logistics & Resource Distribution
+###  6. Logistics & Resource Distribution
 
 **Feature Description:**  
 The platform manages the movement and delivery of physical goods (food, clothes, medicine) donated to orphanages.
@@ -296,7 +296,7 @@ The platform manages the movement and delivery of physical goods (food, clothes,
 </code></pre>
 <hr>
 <h2>10. Libraries &amp; Tools</h2>
-<h3>🧰 Libraries</h3>
+<h3> Libraries</h3>
 <ul>
 <li>
 <p><code inline="">express</code></p>
@@ -323,7 +323,7 @@ The platform manages the movement and delivery of physical goods (food, clothes,
 <p><code inline="">stripe</code></p>
 </li>
 </ul>
-<h3>🔧 Tools</h3>
+<h3>Tools</h3>
 <ul>
 <li>
 <p><strong>Postman</strong> – API testing &amp; documentation</p>
