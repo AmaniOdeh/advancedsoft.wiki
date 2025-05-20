@@ -5,36 +5,16 @@
 <hr>
 <h2>Table of Contents</h2>
 <ol>
-<li>
-<p><a href="https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#1-project-overview">Project Overview</a></p>
-</li>
-<li>
-<p><a href="https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#2-architecture">Architecture</a></p>
-</li>
-<li>
-<p><a href="https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#3-database-design">Database Design</a></p>
-</li>
-<li>
-<p><a href="https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#4-authentication--roles">Authentication &amp; Roles</a></p>
-</li>
-<li>
-<p><a href="https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#5-core-features">Core Features</a></p>
-</li>
-<li>
-<p><a href="https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#6-external-api-integrations">External API Integrations</a></p>
-</li>
-<li>
-<p><a href="https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#7-pdf-reporting-system">PDF Reporting System</a></p>
-</li>
-<li>
-<p><a href="https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#8-email-notifications">Email Notifications</a></p>
-</li>
-<li>
-<p><a href="https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#9-folder-structure">Folder Structure</a></p>
-</li>
-<li>
-<p><a href="https://chatgpt.com/c/682782d7-09ac-800b-8aad-8807770e4f77#10-libraries--tools">Libraries &amp; Tools</a></p>
-</li>
+  <li><a href="#project-overview">Project Overview</a></li>
+  <li><a href="#architecture">Architecture</a></li>
+  <li><a href="#database-design">Database Design</a></li>
+  <li><a href="#authentication-roles">Authentication & Roles</a></li>
+  <li><a href="#core-features">Core Features</a></li>
+  <li><a href="#external-api-integrations">External API Integrations</a></li>
+  <li><a href="#pdf-reporting-system">PDF Reporting System</a></li>
+  <li><a href="#email-notifications">Email Notifications</a></li>
+  <li><a href="#folder-structure">Folder Structure</a></li>
+  <li><a href="#libraries-tools">Libraries & Tools</a></li>
 </ol>
 <hr>
 <h2 id="project-overview">1. Project Overview</h2>
@@ -107,7 +87,7 @@ orphanages | Registered orphanage institutions.
 orphanage_reviews | Reviews submitted by donors about orphanages.
 
 
-<h3 id="Design Highlights">Design Highlights:</h3>
+<h3>Design Highlights:</h3>
 <ul>
 <li>
 <p>All tables use InnoDB with foreign keys.</p>
@@ -210,7 +190,7 @@ These reviews help maintain transparency and accountability within the system. T
 </li>
 </ul>
 <hr>
-<h2>6. External API Integrations</h2>
+<h2 id="external-api-integrations">6. External API Integrations</h2>
 <ul>
 <li>
 <p><strong>Stripe</strong> for secure payment processing</p>
@@ -223,7 +203,7 @@ These reviews help maintain transparency and accountability within the system. T
 </li>
 </ul>
 <hr>
-<h2>7. PDF Reporting System</h2>
+<h2 id="pdf-reporting-system">7. PDF Reporting System</h2>
 <ul>
 <li>
 <p>Reports generated with <code inline="">pdfkit</code></p>
@@ -236,7 +216,7 @@ These reviews help maintain transparency and accountability within the system. T
 </li>
 </ul>
 <hr>
-<h2>8. Email Notifications</h2>
+<h2 id="email-notifications">8. Email Notifications</h2>
 <p>Notifications are sent for:</p>
 <ul>
 <li>
@@ -253,7 +233,7 @@ These reviews help maintain transparency and accountability within the system. T
 </li>
 </ul>
 <hr>
-<h2>9. Folder Structure</h2>
+<h2 id="folder-structure">9. Folder Structure</h2>
 <pre><code>HopeConnect/
 ├── controllers/
 ├── routes/
@@ -267,7 +247,7 @@ These reviews help maintain transparency and accountability within the system. T
 └── README.md
 </code></pre>
 <hr>
-<h2>10. Libraries &amp; Tools</h2>
+<h2 id="libraries-tools">10. Libraries &amp; Tools</h2>
 <h3>Libraries</h3>
 <ul>
 <li>
