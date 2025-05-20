@@ -168,6 +168,17 @@ orphanage_reviews | Reviews submitted by donors about orphanages.
 </ul>
 <h3>Emergency Support System</h3>
 <p>Admins and orphanages can create campaigns for urgent cases. Donors are notified by email and can contribute quickly. Emergency donations are stored and tracked independently.</p>
+<h3>Orphanage Reviews & Ratings</h3>
+<p>Donors can leave reviews and ratings for orphanages they interact with.
+
+Each review includes:
+- A star rating (1–5)
+- A comment or feedback
+- Timestamp of submission
+
+These reviews help maintain transparency and accountability within the system. They are stored in the `orphanage_reviews` table and linked to the donor and the orphanage.
+</p>
+
 <h3>Transparency &amp; Reporting</h3>
 <p>Orphanages submit periodic reports about children. Reports are:</p>
 <ul>
