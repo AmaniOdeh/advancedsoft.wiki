@@ -190,6 +190,8 @@ These reviews help maintain transparency and accountability within the system. T
 </li>
 <h3>Revenue Model & Sustainability </h3>
 <p>Transaction Fee System </p>
+<p>For any financial donation, a small percentage (for example, 5%) is deducted as an operating fee.</p>
+
 </ul>
 <hr>
 <h2 id="external-api-integrations">6. External API Integrations</h2>
