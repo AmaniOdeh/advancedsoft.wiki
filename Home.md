@@ -129,6 +129,10 @@ orphanage_reviews | Reviews submitted by donors about orphanages.
 <p><strong>bcryptjs</strong> is used to hash passwords.</p>
 </li>
 <li>
+<p><strong>Verification</strong> An optional verification system is used to confirm the authenticity of orphanage accounts before they can post reports or receive donations.
+.</p>
+</li>
+<li>
 <p>Role-based access system includes: <code inline="">admin</code>, <code inline="">donor</code>, <code inline="">orphanage</code>, <code inline="">volunteer</code>, <code inline="">partner</code>.</p>
 </li>
 </ul>
