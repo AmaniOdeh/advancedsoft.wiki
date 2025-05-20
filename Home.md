@@ -37,7 +37,7 @@
 </li>
 </ol>
 <hr>
-<h2>1. Project Overview</h2>
+<h2 id="project-overview">1. Project Overview</h2>
 <p>HopeConnect is a RESTful API platform designed to assist orphaned children in Gaza. It provides features for:</p>
 <ul>
 <li>
@@ -54,7 +54,7 @@
 </li>
 </ul>
 <hr>
-<h2>2. Architecture</h2>
+<h2 id="architecture">2. Architecture</h2>
 <p>The project uses <strong>Node.js</strong> with <strong>Express.js</strong> in a modular <strong>MVC (Model-View-Controller)</strong> architecture, supported by <strong>MySQL</strong> and <strong>Sequelize ORM</strong>.</p>
 <h3>Key Layers:</h3>
 <ul>
@@ -72,7 +72,7 @@
 </li>
 </ul>
 <hr>
-<h2>3. Database Design</h2>
+<h2 id="database-design">3. Database Design</h2>
 <p>The database is highly normalized and consists of 24 interconnected tables, each serving a specific purpose.</p>
 <h3>Table Overview</h3>
 
@@ -107,7 +107,7 @@ orphanages | Registered orphanage institutions.
 orphanage_reviews | Reviews submitted by donors about orphanages.
 
 
-<h3>Design Highlights:</h3>
+<h3 id="Design Highlights">Design Highlights:</h3>
 <ul>
 <li>
 <p>All tables use InnoDB with foreign keys.</p>
@@ -120,7 +120,7 @@ orphanage_reviews | Reviews submitted by donors about orphanages.
 </li>
 </ul>
 <hr>
-<h2>4. Authentication &amp; Roles</h2>
+<h2 id="authentication-roles">4. Authentication &amp; Roles</h2>
 <ul>
 <li>
 <p><strong>JWT</strong> is used for secure authentication.</p>
@@ -137,7 +137,7 @@ orphanage_reviews | Reviews submitted by donors about orphanages.
 </li>
 </ul>
 <hr>
-<h2>5. Core Features</h2>
+<h2 id="core-features">5. Core Features</h2>
 <h3>Orphan Profiles &amp; Sponsorships</h3>
 <p>Donors can browse orphan profiles and sponsor a child monthly or one-time. Each profile includes health, education, and personal data. Sponsorships are tracked and linked directly to each child and donor.</p>
 <h3>Donation Management</h3>
