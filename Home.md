@@ -85,7 +85,7 @@ partners | NGOs and charities partnered with the platform.
 admins | Admin accounts with full access.
 orphanages | Registered orphanage institutions.
 orphanage_reviews | Reviews submitted by donors about orphanages.
-
+delivery_requests | To connect financial donations to volunteers and track the status and location of each delivery.
 
 <h3>Design Highlights:</h3>
 <ul>
