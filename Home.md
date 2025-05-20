@@ -167,7 +167,7 @@ orphanage_reviews | Reviews submitted by donors about orphanages.
 </li>
 </ul>
 <h3>Emergency Support System</h3>
-<p>Admins can create campaigns for urgent cases. Donors are notified by email and can contribute quickly. Emergency donations are stored and tracked independently.</p>
+<p>Admins and orphanages can create campaigns for urgent cases. Donors are notified by email and can contribute quickly. Emergency donations are stored and tracked independently.</p>
 <h3>Transparency &amp; Reporting</h3>
 <p>Orphanages submit periodic reports about children. Reports are:</p>
 <ul>
