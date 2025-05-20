@@ -158,7 +158,6 @@ delivery_requests | To connect financial donations to volunteers and track the s
 Each review includes:
 - A star rating (1–5)
 - A comment or feedback
-- Timestamp of submission
 
 These reviews help maintain transparency and accountability within the system. They are stored in the `orphanage_reviews` table and linked to the donor and the orphanage.
 </p>
@@ -189,8 +188,11 @@ These reviews help maintain transparency and accountability within the system. T
 <p>Logged in the system</p>
 </li>
 <h3>Revenue Model & Sustainability </h3>
-<p>Transaction Fee System </p>
-<p>For any financial donation, a small percentage (for example, 5%) is deducted as an operating fee.</p>
+<li>Transaction Fee System </li>
+<li>Transaction History Dashboard </li>
+<li>Partner Management System </li>
+
+<p>The system includes a transaction fee mechanism that deducts a small percentage from each donation to support operational costs, and records the full, fee, and net amounts. It also features a partner management system to organize collaborations with NGOs and charities, along with an admin dashboard for tracking donation totals and collected fees.</p>
 
 </ul>
 <hr>
